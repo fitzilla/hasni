@@ -103,6 +103,14 @@ function init(form) {
     fields.name.focus();
   });
 
+  // Cmd+Return (Ctrl+Enter on Windows) sends from any field, including the message.
+  // Clicking the button means nothing happens while a message is already sending.
+  form.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || !(event.metaKey || event.ctrlKey) || event.isComposing) return;
+    event.preventDefault();
+    submitBtn.click();
+  });
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     showStatus('');
