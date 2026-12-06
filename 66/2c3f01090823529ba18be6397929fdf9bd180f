@@ -1,0 +1,19 @@
+src/scripts/contact-form.js
+  s_51da16d2174965::t_5f0b22ef1bd07c 106-113
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "662c3f01090823529ba18be6397929fdf9bd180f",
+  "prompts": {},
+  "sessions": {
+    "s_51da16d2174965": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "72f1f4f1-9ea3-4702-bfbf-1b44b1ab6ec7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Aaron Fitzsimmons <afitzsimmons@stora.co>"
+    }
+  }
+}
