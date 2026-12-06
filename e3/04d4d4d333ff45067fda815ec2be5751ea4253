@@ -1,0 +1,33 @@
+src/data/site.js
+  s_51da16d2174965::t_d83e9ea47ba85d 14-16
+src/components/ContactSection.astro
+  s_51da16d2174965::t_d83e9ea47ba85d 66,107-108
+  s_51da16d2174965::t_793a5e80bb50b5 109
+src/scripts/spam-check.js
+  s_51da16d2174965::t_d83e9ea47ba85d 1-88
+.env.example
+  s_51da16d2174965::t_d83e9ea47ba85d 5-6
+README.md
+  s_51da16d2174965::t_d83e9ea47ba85d 37
+src/scripts/contact-form.js
+  s_51da16d2174965::t_d83e9ea47ba85d 11-15,36-38,136,144-146
+src/styles/global.css
+  s_51da16d2174965::t_d83e9ea47ba85d 1200,1202-1203
+  s_51da16d2174965::t_cfe8cbc272d891 1201
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e304d4d4d333ff45067fda815ec2be5751ea4253",
+  "prompts": {},
+  "sessions": {
+    "s_51da16d2174965": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "72f1f4f1-9ea3-4702-bfbf-1b44b1ab6ec7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Aaron Fitzsimmons <afitzsimmons@stora.co>"
+    }
+  }
+}
