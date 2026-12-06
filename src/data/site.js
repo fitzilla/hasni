@@ -11,6 +11,9 @@ export const site = {
   // .env.development.local to test against a local Worker. If it's ever set to '', Send
   // opens the visitor's email app instead.
   formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT ?? 'https://forms.aaron-cursors.workers.dev/f/hasni',
+  // Contact form spam check (Cloudflare Turnstile). This is the public site key; its secret
+  // half lives on the forms Worker as TURNSTILE_SECRET_HASNI. Empty turns the check off here.
+  turnstileSiteKey: import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '0x4AAAAAAGi3ce45xLEmaT-S',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=City+East+Business+Centre+68-72+Newtownards+Road+Belfast+BT4+1GW',
   social: {

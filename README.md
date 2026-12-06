@@ -34,6 +34,7 @@ Phone number, email, address and hours live in `src/data/site.js` — change the
 The form on the home page and `/contact/` posts to the forms Worker on Cloudflare ([fitzilla/forms-worker](https://github.com/fitzilla/forms-worker)), which emails each message to accounts@hasni.co.uk from `forms@hasni.co.uk` through Resend, with Reply-To set to the visitor.
 
 - The address the form posts to is `formEndpoint` in `src/data/site.js`. Where messages go, and which websites may use the form, live in the Worker's `src/sites.js`.
+- Spam: a hidden trap field, plus [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) (`src/scripts/spam-check.js`). The public site key is `turnstileSiteKey` in `src/data/site.js`; the secret key is on the Worker as `TURNSTILE_SECRET_HASNI`. The Worker refuses messages without a valid token, so don't remove the site key on its own.
 - To test against a local Worker, copy `.env.example` to `.env.development.local` and run the Worker alongside the site.
 - hasni.co.uk's DNS has Resend records (`resend._domainkey`, `send`, `rsend`, `_dmarc`) next to the Microsoft 365 email records. Keep both sets if the DNS ever moves.
 
