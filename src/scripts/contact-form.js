@@ -8,6 +8,11 @@
 // (github.com/fitzilla/forms-worker), which emails it to accounts@hasni.co.uk via
 // Resend. If formEndpoint is ever empty, Send opens the visitor's email app with
 // the message filled in instead, so the form still works.
+//
+// Spam: a hidden trap field, plus Cloudflare Turnstile (spam-check.js) when
+// site.turnstileSiteKey is set. The Worker refuses messages without its token.
+
+import { createSpamCheck } from './spam-check.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -28,6 +33,9 @@ function init(form) {
   const endpoint = form.dataset.endpoint;
   const to = form.dataset.email;
   const defaultSentBody = sentBody.textContent;
+  const sitekey = form.dataset.turnstile;
+  const spamCheck = endpoint && sitekey ? createSpamCheck(form.querySelector('[data-spam-check]'), sitekey) : null;
+  if (spamCheck) form.addEventListener('focusin', spamCheck.warmUp);
 
   function setError(input, message) {
     const error = document.getElementById(`${input.id}-error`);
@@ -125,6 +133,7 @@ function init(form) {
     submitBtn.disabled = true;
     submitBtn.setAttribute('aria-busy', 'true');
     try {
+      if (spamCheck) data['cf-turnstile-response'] = await spamCheck.getToken();
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -132,8 +141,9 @@ function init(form) {
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       showSent();
-    } catch {
-      showStatus(`Your message didn't send. Try again, or email ${to}.`);
+    } catch (error) {
+      if (error.message === 'tick') showStatus('Tick the box to show you\'re not a robot, then press Send.', 'info');
+      else showStatus(`Your message didn't send. Try again, or email ${to}.`);
     } finally {
       submitBtn.disabled = false;
       submitBtn.removeAttribute('aria-busy');

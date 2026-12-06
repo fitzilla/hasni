@@ -1197,6 +1197,10 @@ h3 {
   color: var(--red-ink);
 }
 
+.contact-form__check:not(.is-visible) {
+  position: absolute; /* no gap in the form while there's nothing to see */
+}
+
 .contact-form__actions {
   display: flex;
   flex-wrap: wrap;

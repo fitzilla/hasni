@@ -63,6 +63,7 @@ const SentHeading = headingLevel === 'h1' ? 'h2' : 'h3';
         data-contact-form
         data-endpoint={site.formEndpoint}
         data-email={site.email}
+        data-turnstile={site.turnstileSiteKey}
         action={site.formEndpoint || `mailto:${site.email}`}
         method="post"
         novalidate
@@ -102,6 +103,9 @@ const SentHeading = headingLevel === 'h1' ? 'h2' : 'h3';
           <label for="cf-hp">Leave this field empty</label>
           <input id="cf-hp" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
         </div>
+
+        <!-- Cloudflare Turnstile. Takes no space unless it needs the visitor to tick a box -->
+        <div class="contact-form__check" data-spam-check></div>
 
         <div class="contact-form__actions">
           <button class="btn btn--primary" type="submit">
